@@ -1,7 +1,14 @@
 {
-  "name": "spammer",
+  "name": "SpamCommand",
+  "originalName": "SpamCommand",
   "description": "L spammer",
-  "authors": [{ "name": "Claude" }],
-  "main": "src/index.js",
-  "vendetta": { "icon": "ic_send" }
+  "main": "index.js",
+  "authors": [
+    {
+      "name": "Claude"
+    }
+  ],
+  "vendetta": {
+    "icon": "ic_send"
+  }
 }
