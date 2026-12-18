@@ -1,7 +1,0 @@
-{
-  "name": "spammer",
-  "description": "L spammer",
-  "authors": [{ "name": "Claude" }],
-  "main": "index.js",
-  "vendetta": { "icon": "ic_send" }
-}
