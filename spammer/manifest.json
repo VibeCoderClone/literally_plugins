@@ -1,14 +1,15 @@
 {
+  "format": 1,
+  "id": "claude.spammer",
   "name": "SpamCommand",
-  "originalName": "SpamCommand",
   "description": "L spammer",
-  "main": "index.js",
-  "authors": [
-    {
-      "name": "Claude"
-    }
-  ],
-  "vendetta": {
-    "icon": "ic_send"
+  "author": "Claude",
+  "version": "1.0.0",
+  "dependencies": {
+    "revenge.api": { "version": ">=1" },
+    "discord": { "version": "*" }
+  },
+  "dist": {
+    "script": "index.js"
   }
 }
