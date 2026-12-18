@@ -4,7 +4,7 @@
   const { showToast } = vendetta.ui.toasts;
 
   const RestAPI = findByProps("getAPIBaseURL", "get");
-  const sessions = new Map(); // channelId -> { stopped }
+  const sessions = new Map();
   const unregs = [];
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -25,9 +25,9 @@
           body: { content, tts: false },
         });
         sent++;
-        slow = false; // got a 200 again -> back to normal speed
+        slow = false;
       } catch (e) {
-        slow = true; // rate limited / timed out -> keep going, but slower
+        slow = true;
       }
 
       await sleep(slow ? rand(1000, 1500) : base + rand(0, jitter));
@@ -36,6 +36,10 @@
     if (sessions.get(channelId) === s) sessions.delete(channelId);
     showToast(`Spam finished (${sent} sent)`);
   }
+
+  const opt = (name, description, type, required) => ({
+    name, displayName: name, description, displayDescription: description, type, required,
+  });
 
   exports.onLoad = () => {
     unregs.push(
@@ -48,11 +52,11 @@
         type: 1,
         inputType: 0,
         options: [
-          { name: "base_delay", displayName: "base_delay", description: "Base delay in ms", displayDescription: "Base delay in ms", type: 4, required: true },
-          { name: "jitter", displayName: "jitter", description: "Random extra delay (0..N ms)", displayDescription: "Random extra delay (0..N ms)", type: 4, required: true },
-          { name: "message", displayName: "message", description: "Message to send", displayDescription: "Message to send", type: 3, required: true },
-          { name: "max_messages", displayName: "max_messages", description: "Stop after N messages (optional)", displayDescription: "Stop after N messages (optional)", type: 4, required: false },
-          { name: "max_seconds", displayName: "max_seconds", description: "Stop after N seconds (optional)", displayDescription: "Stop after N seconds (optional)", type: 4, required: false },
+          opt("base_delay", "Base delay in ms", 4, true),
+          opt("jitter", "Random extra delay (0..N ms)", 4, true),
+          opt("message", "Message to send", 3, true),
+          opt("max_messages", "Stop after N messages (optional)", 4, false),
+          opt("max_seconds", "Stop after N seconds (optional)", 4, false),
         ],
         execute: (args, ctx) => {
           const get = (n) => args.find((a) => a.name === n)?.value;
