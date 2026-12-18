@@ -2,6 +2,6 @@
   "name": "spammer",
   "description": "L spammer",
   "authors": [{ "name": "Claude" }],
-  "main": "index.js",
+  "main": "src/index.js",
   "vendetta": { "icon": "ic_send" }
 }
